@@ -1,6 +1,6 @@
 export const HELP = `Pengo: AI live chat for your website, set up from the terminal.
 
-Usage: npx pengo <command> [options]
+Usage: npx pengochat <command> [options]
 
 Set up
   setup                    Sign in, add your website and put the chat in this project
@@ -17,7 +17,7 @@ Run
 
 Everything else
   tools [name]             Every tool Pengo has, or what one of them takes
-  call <tool> [input]      Run one: npx pengo call change_settings '{"settings": {…}, "preview": true}'
+  call <tool> [input]      Run one: npx pengochat call change_settings '{"settings": {…}, "preview": true}'
   login, logout            Sign in with the browser (--inbox to allow conversations too), or out
 
 Options

@@ -3,7 +3,7 @@
 Add [Pengo](https://pengo.chat), AI live chat for customer support, to your website from the terminal. Then test it, teach it and see how it does.
 
 ```bash
-npx pengo setup --site https://your-website.com
+npx pengochat setup --site https://your-website.com
 ```
 
 Run it in your website's project. Your browser opens on Pengo: sign in or make an account, and allow the command. It puts the chat in the file every page shares, shows you the lines first, and tells you what is left. It never asks for a password or a card.
@@ -12,20 +12,20 @@ Run it in your website's project. Your browser opens on Pengo: sign in or make a
 
 | Command | What it does |
 | --- | --- |
-| `pengo setup` | Sign in, add your website and put the chat in this project |
-| `pengo install` | Only put the chat in this project |
-| `pengo check` | See whether the chat is live, and what is wrong if it isn't |
-| `pengo test "<question>" …` | See what Pengo would answer a customer |
-| `pengo report --days 7` | How the last days went |
-| `pengo inbox` | Who is waiting for a person |
-| `pengo plan` | Your plan, and what each one costs |
-| `pengo plan start <plan>` | Get the page where you start a trial or a plan |
-| `pengo plan credits <number>` | Get the page where you buy AI credits |
-| `pengo tools [name]` | Every tool Pengo has, or what one of them takes |
-| `pengo call <tool> [input]` | Run one of them |
-| `pengo login`, `pengo logout` | Sign in, or end the connection |
+| `pengochat setup` | Sign in, add your website and put the chat in this project |
+| `pengochat install` | Only put the chat in this project |
+| `pengochat check` | See whether the chat is live, and what is wrong if it isn't |
+| `pengochat test "<question>" …` | See what Pengo would answer a customer |
+| `pengochat report --days 7` | How the last days went |
+| `pengochat inbox` | Who is waiting for a person |
+| `pengochat plan` | Your plan, and what each one costs |
+| `pengochat plan start <plan>` | Get the page where you start a trial or a plan |
+| `pengochat plan credits <number>` | Get the page where you buy AI credits |
+| `pengochat tools [name]` | Every tool Pengo has, or what one of them takes |
+| `pengochat call <tool> [input]` | Run one of them |
+| `pengochat login`, `pengochat logout` | Sign in, or end the connection |
 
-`npx pengo --help` has the options.
+`npx pengochat --help` has the options.
 
 ## In scripts and for AI agents
 
@@ -39,7 +39,7 @@ There is also a [skill](https://github.com/pengochat/pengo) that teaches Claude 
 ## What it does on your computer
 
 - Reads the project folder to find the file every page shares, and adds Pengo's code to it. It never commits or deploys.
-- Keeps your sign-in in `~/.config/pengo` (`%APPDATA%\pengo` on Windows), readable only by you. `pengo logout` ends the connection and deletes it.
+- Keeps your sign-in in `~/.config/pengo` (`%APPDATA%\pengo` on Windows), readable only by you. `pengochat logout` ends the connection and deletes it.
 - Talks only to `app.pengo.chat`. It sends no usage data, and it has no dependencies.
 
 Node.js 20 or newer. [MIT license](LICENSE).

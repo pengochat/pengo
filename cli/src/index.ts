@@ -35,7 +35,7 @@ async function main(argv: string[]): Promise<void> {
       },
     });
   } catch (err) {
-    throw new CliError(`${(err as Error).message.split(". To specify")[0]}. See the options with: npx pengo --help`, 2);
+    throw new CliError(`${(err as Error).message.split(". To specify")[0]}. See the options with: npx pengochat --help`, 2);
   }
   const { values, positionals } = parsed;
   setJson(values.json);

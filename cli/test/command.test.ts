@@ -180,7 +180,7 @@ describe("the command", { timeout: 60_000 }, () => {
     const done = await pengoCommand(...SETUP, "0");
     expect(done.code, done.out + done.err).toBe(0);
     expect(done.json).toMatchObject({ site: { id: ID, name: "Harbour Coffee" }, install: { status: "added", files: [{ path: "index.html" }] }, plan: { chat_shows_on_website: false } });
-    expect(JSON.stringify(done.json)).toContain("npx pengo plan start growth");
+    expect(JSON.stringify(done.json)).toContain("npx pengochat plan start growth");
     expect(page()).toContain(`    ${TAG}\n  </body>`);
     if (process.platform !== "win32") expect(statSync(join(config, "credentials.json")).mode & 0o777).toBe(0o600);
 
@@ -253,7 +253,7 @@ describe("the command", { timeout: 60_000 }, () => {
     pengo.refresh.clear();
     const gone = await pengoCommand("check");
     expect(gone.code).toBe(3);
-    expect(gone.err).toContain("npx pengo login");
+    expect(gone.err).toContain("npx pengochat login");
     await signedIn();
     expect((await pengoCommand("logout")).out).toContain("Signed out");
     expect(count("revoke")).toBe(1);
@@ -278,9 +278,9 @@ describe("the command", { timeout: 60_000 }, () => {
     expect(asked).toContain("3 free test questions left");
     expect(await run(["call", "search_knowledge", "query=returns"], key)).toMatchObject({
       code: 2,
-      err: "search_knowledge was called with the wrong input. Invalid input: expected string, received undefined at question\nSee what it takes: npx pengo tools search_knowledge\n",
+      err: "search_knowledge was called with the wrong input. Invalid input: expected string, received undefined at question\nSee what it takes: npx pengochat tools search_knowledge\n",
     });
-    expect((await run(["report"], key)).err).toBe("This part of Pengo starts with the free trial. Nothing was done. See the plans with: npx pengo plan\n");
+    expect((await run(["report"], key)).err).toBe("This part of Pengo starts with the free trial. Nothing was done. See the plans with: npx pengochat plan\n");
     expect((await run(["check", "--site", "other.example"], key)).err).toContain(`--site ${ID}`);
     expect((await run(["setpu"], key)).code).toBe(2);
     expect((await run(["call", "get_plan", "{nope"], key)).code).toBe(2);

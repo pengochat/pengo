@@ -1,10 +1,10 @@
 {
-  "name": "pengo",
+  "name": "pengochat",
   "version": "1.0.0",
   "description": "Set up Pengo, AI live chat for websites, from your terminal or your coding agent: install the chat, test the answers, see the report.",
   "license": "MIT",
   "type": "module",
-  "bin": { "pengo": "dist/index.js" },
+  "bin": { "pengochat": "dist/index.js" },
   "files": ["dist", "README.md", "LICENSE"],
   "scripts": {
     "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.json",
@@ -16,7 +16,7 @@
     "typescript": "^5.7.2",
     "vitest": "^4.1.0"
   },
-  "keywords": ["pengo", "live chat", "ai chat", "chat widget", "customer support", "ai agent", "claude", "codex", "cursor", "mcp"],
+  "keywords": ["pengo", "pengochat", "live chat", "ai chat", "chat widget", "customer support", "ai agent", "claude", "codex", "cursor", "mcp"],
   "homepage": "https://pengo.chat/developers/",
   "repository": { "type": "git", "url": "git+https://github.com/pengochat/pengo.git", "directory": "cli" },
   "bugs": { "url": "https://github.com/pengochat/pengo/issues" },

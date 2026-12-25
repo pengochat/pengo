@@ -57,11 +57,11 @@ export async function pickSite(wanted?: string): Promise<Site> {
   const sites = await listSites();
   if (wanted) {
     const site = matchSite(sites, wanted);
-    if (!site) throw usage(sites.length ? `${wanted} isn't in this workspace. These are:\n${choices(sites)}` : `This workspace has no website yet. Add one with: npx pengo setup --site ${wanted}`);
+    if (!site) throw usage(sites.length ? `${wanted} isn't in this workspace. These are:\n${choices(sites)}` : `This workspace has no website yet. Add one with: npx pengochat setup --site ${wanted}`);
     return site;
   }
   if (sites.length === 1) return sites[0]!;
-  if (!sites.length) throw usage("This workspace has no website yet. Add one with: npx pengo setup --site https://your-website.com");
+  if (!sites.length) throw usage("This workspace has no website yet. Add one with: npx pengochat setup --site https://your-website.com");
   if (isInteractive()) return askChoice("Which website?", sites.map((s) => ({ label: shown(s), value: s })));
   throw usage(`This workspace has ${sites.length} websites. Say which one:\n${choices(sites)}`);
 }
@@ -75,7 +75,7 @@ export async function siteToInstall(o: { wanted?: string; name?: string; install
   let wanted = o.wanted;
   if (!wanted && sites.length === 1) return { site: sites[0]!, isNew: false };
   if (!wanted && !isInteractive()) {
-    throw usage(sites.length ? `This workspace has ${sites.length} websites. Say which one:\n${choices(sites)}` : "Say which website this is: npx pengo setup --site https://your-website.com");
+    throw usage(sites.length ? `This workspace has ${sites.length} websites. Say which one:\n${choices(sites)}` : "Say which website this is: npx pengochat setup --site https://your-website.com");
   }
   if (!wanted && sites.length) {
     const picked = await askChoice<Site | null>("Which website is this?", [...sites.map((s) => ({ label: shown(s), value: s as Site | null })), { label: "Another one", value: null }]);
@@ -86,7 +86,7 @@ export async function siteToInstall(o: { wanted?: string; name?: string; install
   if (again) return { site: again, isNew: false };
   const url = UUID.test(wanted) ? null : address(wanted);
   if (!url) throw usage(UUID.test(wanted) ? `There is no website with the ID ${wanted} in this workspace.` : `${wanted || "That"} isn't a website address. It looks like https://your-website.com`);
-  if (!o.mayAdd) throw usage(`${wanted} isn't in this workspace yet. Add it with: npx pengo setup --site ${wanted}`);
+  if (!o.mayAdd) throw usage(`${wanted} isn't in this workspace yet. Add it with: npx pengochat setup --site ${wanted}`);
   const name = o.name ?? (isInteractive() ? await askText("The name your visitors know it by:", nameFrom(url)) : nameFrom(url));
   return { site: { name, url }, isNew: true };
 }

@@ -56,7 +56,7 @@ export async function login(f: Flags): Promise<void> {
   if (apiKey()) throw usage("PENGO_API_KEY is set, so this command uses that key. Unset it to sign in with the browser.");
   if (f.paste) await pasteReturn(f.paste);
   const asked = await ready(f, f.inbox ? ["conversations:read"] : undefined);
-  answer({ signed_in: true }, () => (asked ? undefined : say("Already signed in to Pengo. To use another account, run: npx pengo logout")));
+  answer({ signed_in: true }, () => (asked ? undefined : say("Already signed in to Pengo. To use another account, run: npx pengochat logout")));
 }
 
 export async function logout(): Promise<void> {
@@ -93,7 +93,7 @@ const onSite = (site: { url: string | null }) => (site.url ? `open ${site.url} o
 export async function installCommand(f: Flags): Promise<void> {
   await ready(f);
   const { site, result } = await addToProject(f, false);
-  const next = result.status === "not_added" || result.status === "would_add" ? [] : [`Publish your website and ${onSite(site)}. Then check it: npx pengo check`];
+  const next = result.status === "not_added" || result.status === "would_add" ? [] : [`Publish your website and ${onSite(site)}. Then check it: npx pengochat check`];
   answer({ site, install: result, next }, () => next.forEach((n) => say(`\nNext: ${n}`)));
 }
 
@@ -105,18 +105,18 @@ export async function setup(f: Flags): Promise<void> {
   const shows = plan.chat_shows_on_website !== false;
 
   const next: string[] = [];
-  if (result.status === "not_added") next.push("Add the code when you're ready: npx pengo install");
+  if (result.status === "not_added") next.push("Add the code when you're ready: npx pengochat install");
   else if (result.status === "would_add" || !("id" in site)) next.push("Run the same command without --dry-run to add it. Nothing was changed.");
-  else next.push(`Publish your website and ${onSite(site)}. Then check it: npx pengo check`);
+  else next.push(`Publish your website and ${onSite(site)}. Then check it: npx pengochat check`);
   const trial = plan.free_trial.available ? plan.plans.find((p) => p.name === plan.free_trial.plan) : undefined;
   if (!shows) {
     next.push(
       trial
-        ? `Start the free trial. The chat shows on your website once it starts: ${plan.free_trial.days} days free, then ${trial.price.monthly} unless you cancel. See the plans with npx pengo plan, or start it with npx pengo plan start ${trial.plan}`
-        : "Choose a plan. The chat shows on your website once it starts: npx pengo plan"
+        ? `Start the free trial. The chat shows on your website once it starts: ${plan.free_trial.days} days free, then ${trial.price.monthly} unless you cancel. See the plans with npx pengochat plan, or start it with npx pengochat plan start ${trial.plan}`
+        : "Choose a plan. The chat shows on your website once it starts: npx pengochat plan"
     );
   }
-  if ("id" in site) next.push(`See what Pengo would tell a customer: npx pengo test "Do you ship to Canada?"`);
+  if ("id" in site) next.push(`See what Pengo would tell a customer: npx pengochat test "Do you ship to Canada?"`);
 
   answer({ site, install: result, plan: { state: plan.state, chat_shows_on_website: shows, free_trial: plan.free_trial }, next }, () => {
     say(`\n${bold("Next")}`);
@@ -156,7 +156,7 @@ export async function check(f: Flags): Promise<void> {
     if (install.test_hosts.length) say(`It loaded while testing on ${install.test_hosts.join(", ")}.`);
     // What Pengo couldn't look at from outside matters only while nobody has seen the chat load.
     for (const p of install.problems.filter((x) => !install.live || x.severity !== "info")) say(`  - ${bold(clean(p.title))}. ${clean(p.detail)}`);
-    if (!shows) say(`Visitors don't see the chat yet: ${clean(plan.state)}. See the plans: npx pengo plan`);
+    if (!shows) say(`Visitors don't see the chat yet: ${clean(plan.state)}. See the plans: npx pengochat plan`);
     else if (intelligence) say(`Pengo Intelligence: ${clean(intelligence)}`);
   });
 }
@@ -173,7 +173,7 @@ export async function test(questions: string[], f: Flags): Promise<void> {
   await ready(f);
   const site = await pickSite(f.site);
   if (!questions.length) {
-    if (!isInteractive()) throw usage('Ask something a customer would, in quotes: npx pengo test "Do you ship to Canada?" "How do returns work?"');
+    if (!isInteractive()) throw usage('Ask something a customer would, in quotes: npx pengochat test "Do you ship to Canada?" "How do returns work?"');
     questions = [await askText("Ask what a customer would:")].filter(Boolean);
   }
   const answers: ({ question: string } & AskAnswer)[] = [];
@@ -192,7 +192,7 @@ export async function test(questions: string[], f: Flags): Promise<void> {
     if (uncovered.length) {
       say(`\nPengo knows nothing yet about:`);
       list(uncovered);
-      say(`Teach it one fact at a time: npx pengo call teach_pengo '{"title": "…", "content": "…"}'`);
+      say(`Teach it one fact at a time: npx pengochat call teach_pengo '{"title": "…", "content": "…"}'`);
     }
     if (left !== undefined) say(dim(`\n${left} free test questions left before the trial.`));
   });
@@ -277,7 +277,7 @@ async function buy(what: Purchase, f: Flags): Promise<void> {
 export async function plan(args: string[], f: Flags): Promise<void> {
   const [action, choice, ...rest] = args;
   if (rest.length || (action && action !== "start" && action !== "credits") || (action && !choice)) {
-    throw usage("It is one of these:\n  npx pengo plan\n  npx pengo plan start <plan> [--yearly]\n  npx pengo plan credits <how many>");
+    throw usage("It is one of these:\n  npx pengochat plan\n  npx pengochat plan start <plan> [--yearly]\n  npx pengochat plan credits <how many>");
   }
   await ready(f);
   if (action === "start") return buy({ buy: "plan", plan: choice!.toLowerCase(), billing: f.yearly ? "yearly" : "monthly" }, f);
@@ -291,7 +291,7 @@ export async function plan(args: string[], f: Flags): Promise<void> {
       say(`\n${bold(x.name)}: ${x.price.monthly}, or ${x.price.yearly}`);
       say(`  ${clean(x.for)}`);
       say(`  ${x.seats_included} ${x.seats_included === 1 ? "seat" : "seats"}, ${x.websites_included} ${x.websites_included === 1 ? "website" : "websites"}, ${x.ai_credits_a_month.toLocaleString("en-US")} AI credits a month`);
-      say(dim(`  npx pengo plan start ${x.plan}`));
+      say(dim(`  npx pengochat plan start ${x.plan}`));
     }
   });
 }
@@ -303,7 +303,7 @@ export async function tools(name: string | undefined, f: Flags): Promise<void> {
   const all = await listTools();
   if (name) {
     const tool = all.find((t) => t.name === name);
-    if (!tool) throw usage(`There is no tool called ${name}. See them all with: npx pengo tools`);
+    if (!tool) throw usage(`There is no tool called ${name}. See them all with: npx pengochat tools`);
     return answer(tool, () => {
       say(`${bold(tool.name)}\n${clean(tool.description ?? "")}\n`);
       say(JSON.stringify(tool.inputSchema ?? {}, null, 2));
@@ -312,12 +312,12 @@ export async function tools(name: string | undefined, f: Flags): Promise<void> {
   answer(all, () => {
     const wide = Math.max(...all.map((t) => t.name.length));
     for (const t of all) say(`${t.name.padEnd(wide)}  ${clean(t.title ?? "")}`);
-    say(dim("\nWhat one takes: npx pengo tools <name>. Run it: npx pengo call <name> '{\"…\": …}'"));
+    say(dim("\nWhat one takes: npx pengochat tools <name>. Run it: npx pengochat call <name> '{\"…\": …}'"));
   });
 }
 
 export async function call(name: string | undefined, input: string[], f: Flags): Promise<void> {
-  if (!name) throw usage("Say which tool: npx pengo call get_settings. See them all with: npx pengo tools");
+  if (!name) throw usage("Say which tool: npx pengochat call get_settings. See them all with: npx pengochat tools");
   const args = readArgs(input);
   await ready(f, /^(list_conversations|get_conversation|list_messages|send_message|add_note|update_conversation|needs_you_summary|find_contacts|get_contact)$/.test(name) ? ["conversations:read"] : undefined);
   if (args.site_id === undefined) {
@@ -355,4 +355,4 @@ export function readArgs(input: string[]): Record<string, unknown> {
   );
 }
 
-export const notFound = (command: string) => new CliError(`There is no command called ${command}. See them all with: npx pengo --help`, 2);
+export const notFound = (command: string) => new CliError(`There is no command called ${command}. See them all with: npx pengochat --help`, 2);

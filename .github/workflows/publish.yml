@@ -1,4 +1,4 @@
-# Publishes the `pengo` package when a release is made here. npm checks that it is this workflow (trusted publishing),
+# Publishes the `pengochat` package when a release is made here. npm checks that it is this workflow (trusted publishing),
 # so there is no key to keep: npmjs.com, package settings, Trusted publisher: pengochat/pengo, publish.yml.
 name: Publish
 on:

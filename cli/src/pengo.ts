@@ -41,7 +41,7 @@ export function accountFrom(clientId: string, t: TokenAnswer, scopes: string[], 
   };
 }
 
-const signedOut = () => new CliError("Not signed in to Pengo any more. Run: npx pengo login", 3);
+const signedOut = () => new CliError("Not signed in to Pengo any more. Run: npx pengochat login", 3);
 
 /** A working access token, renewed when it is about to end. `spent`: one Pengo just refused. */
 async function accessToken(origin: string, spent?: string): Promise<string> {
@@ -120,7 +120,7 @@ export async function listTools(): Promise<Tool[]> {
 }
 
 /** An answer that tells an AI to offer a plan, for the person at the terminal. */
-export const forPerson = (text: string) => `${text.split(/ (?:Tell the user|If the user wants it)/)[0]} See the plans with: npx pengo plan`;
+export const forPerson = (text: string) => `${text.split(/ (?:Tell the user|If the user wants it)/)[0]} See the plans with: npx pengochat plan`;
 
 /** Run one of Pengo's tools and return what it answered. Its own words come back as the error when it says no. */
 export async function callTool<T = unknown>(name: string, args: Record<string, unknown> = {}): Promise<T> {
@@ -129,10 +129,10 @@ export async function callTool<T = unknown>(name: string, args: Record<string, u
   const text = first ?? "";
   if (result.isError) {
     if (/tool .*not found/i.test(text)) {
-      throw new CliError(`This sign-in isn't allowed to use ${name}. Sign in again and allow it: npx pengo login${/conversation|message|note|contact|needs_you/.test(name) ? " --inbox" : ""}`, 3);
+      throw new CliError(`This sign-in isn't allowed to use ${name}. Sign in again and allow it: npx pengochat login${/conversation|message|note|contact|needs_you/.test(name) ? " --inbox" : ""}`, 3);
     }
     const wrong = /^MCP error -32602: Input validation error: Invalid arguments for tool \w+: ([\s\S]*)$/.exec(text);
-    if (wrong) throw usage(`${name} was called with the wrong input. ${wrong[1]!.trim()}\nSee what it takes: npx pengo tools ${name}`);
+    if (wrong) throw usage(`${name} was called with the wrong input. ${wrong[1]!.trim()}\nSee what it takes: npx pengochat tools ${name}`);
     // Pengo tells an AI how to offer the trial with its tools; here that is a command.
     if (text.includes("prepare_purchase")) throw new CliError(forPerson(text));
     throw new CliError(text || "Pengo said no, without a reason.");

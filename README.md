@@ -6,7 +6,7 @@
 
 This repository has the pieces that let you, or an AI working for you, add it to a website and run it:
 
-- **[`pengo`](cli)**, the command-line tool
+- **[`pengochat`](cli)**, the command-line tool
 - **[The Pengo skill](skills/pengo/SKILL.md)**, a short guide that Claude Code, Codex, Cursor and other agents read
 - **[Examples](examples)**: where the code goes in plain HTML, Next.js, and Vite with React
 
@@ -15,7 +15,7 @@ This repository has the pieces that let you, or an AI working for you, add it to
 In your website's project:
 
 ```bash
-npx pengo setup --site https://your-website.com
+npx pengochat setup --site https://your-website.com
 ```
 
 Your browser opens on Pengo. Sign in or make an account, and allow the command. It adds the chat to the file every page shares and tells you what is left. The command never asks for a password or a card.

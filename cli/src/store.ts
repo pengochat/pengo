@@ -59,7 +59,7 @@ function readJson<T>(file: string): T | null {
   try {
     return JSON.parse(raw) as T;
   } catch {
-    throw new CliError(`${file} is damaged. Delete it and run: npx pengo login`);
+    throw new CliError(`${file} is damaged. Delete it and run: npx pengochat login`);
   }
 }
 

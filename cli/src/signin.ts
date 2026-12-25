@@ -43,7 +43,7 @@ async function saidNo(res: Response, doing: string): Promise<CliError> {
   return new CliError(`Pengo couldn't ${doing}: ${body?.error_description ?? res.status}`);
 }
 
-/** Runs in its own process (`pengo __listen <id> <scopes>`): makes the link, waits for the approval, keeps the sign-in. */
+/** Runs in its own process (`pengochat __listen <id> <scopes>`): makes the link, waits for the approval, keeps the sign-in. */
 export async function listen(id: string, scopes: string[]): Promise<void> {
   const origin = appOrigin();
   const state = randomBytes(24).toString("base64url");
@@ -189,7 +189,7 @@ async function waitingLink(origin: string, scopes: string[]): Promise<Pending> {
 /** Hand the listener the address a browser on another computer ended on. */
 export async function pasteReturn(address: string): Promise<void> {
   const open = readPending();
-  if (!open || open.error || !(await ask(open, "alive"))) throw new CliError("No sign-in is waiting. Start one with: npx pengo login");
+  if (!open || open.error || !(await ask(open, "alive"))) throw new CliError("No sign-in is waiting. Start one with: npx pengochat login");
   let query: string;
   try {
     const url = new URL(address.trim());
