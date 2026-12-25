@@ -1,0 +1,33 @@
+# Publishes the `pengo` package when a release is made here. npm checks that it is this workflow (trusted publishing),
+# so there is no key to keep: npmjs.com, package settings, Trusted publisher: pengochat/pengo, publish.yml.
+name: Publish
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: cli
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: The release and the package have the same version
+        run: test "v$(node -p 'require("./package.json").version')" = "$TAG"
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+      - run: npm ci
+      - run: npm test
+      - run: npm publish --access public

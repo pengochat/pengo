@@ -1,0 +1,13 @@
+{
+  "name": "pengo",
+  "owner": {
+    "name": "Pengo"
+  },
+  "plugins": [
+    {
+      "name": "pengo",
+      "source": "./",
+      "description": "Add Pengo, AI live chat for customer support, to a website, then test, teach and run it."
+    }
+  ]
+}

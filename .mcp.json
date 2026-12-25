@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pengo": {
+      "type": "http",
+      "url": "https://app.pengo.chat/api/mcp"
+    }
+  }
+}

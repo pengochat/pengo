@@ -1,0 +1,20 @@
+{
+  "name": "pengo",
+  "version": "1.0.0",
+  "description": "Add Pengo, AI live chat for customer support, to a website, then test, teach and run it.",
+  "author": {
+    "name": "Pengo",
+    "url": "https://pengo.chat"
+  },
+  "homepage": "https://pengo.chat",
+  "repository": "https://github.com/pengochat/pengo",
+  "license": "MIT",
+  "keywords": [
+    "live-chat",
+    "customer-support",
+    "chatbot",
+    "ai-agent",
+    "helpdesk",
+    "chat-widget"
+  ]
+}
