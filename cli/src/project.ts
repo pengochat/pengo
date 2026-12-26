@@ -141,7 +141,9 @@ export function readProject(dir: string): Project {
 
   const label = shopify ? "Shopify theme" : wordpress ? "WordPress theme" : hugo ? "Hugo" : jekyll ? "Jekyll" : (framework?.[1] ?? (targets.length ? "HTML" : null));
   const platform = shopify ? "shopify" : wordpress ? "wordpress" : dep === "next" ? "nextjs" : dep === "nuxt" ? "vue" : targets.length ? "html" : dep === "react" || dep === "gatsby" ? "react" : dep === "vue" ? "vue" : null;
-  const create = dep === "nuxt" ? (has(dir, "app/app.vue", "app/pages") ? "app/plugins/pengo.client.ts" : has(dir, "src/app.vue", "src/pages") ? "src/plugins/pengo.client.ts" : "plugins/pengo.client.ts") : null;
+  const plugin = `${has(dir, "app/app.vue", "app/pages") ? "app/" : has(dir, "src/app.vue", "src/pages") ? "src/" : ""}plugins/pengo.client.ts`;
+  // One that is there already is somebody's own work: they get the steps instead.
+  const create = dep === "nuxt" && !has(dir, plugin) ? plugin : null;
   return { dir, label, platform, targets: dep === "nuxt" ? [] : targets, create, existing, csp };
 }
 

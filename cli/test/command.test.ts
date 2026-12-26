@@ -226,6 +226,23 @@ describe("the command", { timeout: 60_000 }, () => {
     expect(page()).not.toContain("ffff");
   });
 
+  it("leaves every other character as it was, whatever encoding the file is saved in", async () => {
+    await signedIn();
+    // The same kind of page as Windows-1252, then as UTF-8 with a byte order mark.
+    const old = Buffer.from("<html>\n  <body>\n    <h1>Caf\xe9 \x96 na\xefve</h1>\n  </body>\n</html>\n", "latin1");
+    const utf8 = Buffer.from("\ufeff<html>\n  <body>\n    <h1>Caf\u00e9 \u65e5\u672c</h1>\n  </body>\n</html>\n", "utf8");
+    for (const file of [old, utf8]) {
+      writeFileSync(join(project, "index.html"), file);
+      expect((await pengoCommand(...SETUP, "0")).json).toMatchObject({ install: { status: "added" } });
+      const added = readFileSync(join(project, "index.html")).toString("latin1");
+      expect(added).toContain(TAG);
+      expect(added.replace(`    ${TAG}\n`, "")).toBe(file.toString("latin1"));
+      writeFileSync(join(project, "index.html"), added.replace(ID, ID.replace("052b", "ffff")), "latin1");
+      expect((await pengoCommand(...SETUP, "0", "--replace")).code).toBe(0);
+      expect(readFileSync(join(project, "index.html")).toString("latin1")).toBe(added);
+    }
+  });
+
   it("prints the steps when there is no file to change", async () => {
     await signedIn();
     rmSync(join(project, "index.html"));

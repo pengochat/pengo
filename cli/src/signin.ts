@@ -86,7 +86,7 @@ export async function listen(id: string, scopes: string[]): Promise<void> {
     );
   });
 
-  const pending = (extra: Partial<Pending> = {}): Pending => ({ id, origin, link: "", port: (server.address() as AddressInfo | null)?.port ?? 0, scopes, expires_at: Date.now() + LISTEN_MS, ...extra });
+  const pending = (extra: Partial<Pending> = {}): Pending => ({ id, origin, link: "", port: (server.address() as AddressInfo | null)?.port ?? 0, scopes, ...extra });
   const fail = (error: string) => savePending(pending({ error }));
   function finish() {
     clearTimeout(timer);

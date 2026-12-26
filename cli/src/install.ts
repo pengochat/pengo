@@ -51,7 +51,13 @@ export function findProject(o: InstallOptions): Project {
 const guideFor = (site: Site, platform?: string | null, variant?: string) =>
   callTool<Guide>("get_install_instructions", { site_id: site.id, ...(platform ? { platform } : {}), ...(variant ? { variant } : {}) });
 
-const read = (project: Project, path: string) => readFileSync(join(project.dir, path), "utf8");
+/**
+ * A file as its bytes, one character each ("latin1" to Node). The code Pengo adds is found and put in by plain ASCII, so
+ * everything else in the file goes back exactly as it was, whatever encoding it is saved in.
+ */
+const readBytes = (project: Project, path: string) => readFileSync(join(project.dir, path), "latin1");
+const toBytes = (text: string) => Buffer.from(text, "utf8").toString("latin1");
+const fromBytes = (bytes: string) => Buffer.from(bytes, "latin1").toString("utf8");
 
 function byHand(guide: Guide): InstallResult {
   say(`${bold(`Adding it to ${clean(guide.platform.label)}`)}: ${clean(guide.placement)}`);
@@ -106,8 +112,8 @@ export async function install(project: Project, site: Site, o: InstallOptions): 
   if (project.existing.length) {
     const files = [...new Set(project.existing.map((e) => e.path))];
     for (const path of others.length && !o.dryRun ? files : []) {
-      const text = read(project, path);
-      writeFileSync(join(project.dir, path), others.reduce((t, other) => t.replaceAll(new RegExp(other.id, "gi"), site.id), text));
+      const bytes = others.reduce((b, other) => b.replaceAll(new RegExp(other.id, "gi"), site.id), readBytes(project, path));
+      writeFileSync(join(project.dir, path), bytes, "latin1");
     }
     say(others.length ? `${o.dryRun ? "Would change" : "Changed"} the website ID in ${files.join(", ")}.` : `The chat's code is already in ${files.join(", ")}.`);
     const guide = project.csp.length ? await guideFor(site, "html") : null;
@@ -130,25 +136,25 @@ export async function install(project: Project, site: Site, o: InstallOptions): 
     return guides.get(variant)!;
   };
 
-  const edits: { path: string; text: string; lines: string[] }[] = [];
+  const edits: { path: string; bytes: string; lines: string[] }[] = [];
   let guide: Guide;
   if (create) {
     guide = await guideFor(site, "vue", "vue");
     const text = guide.snippet ? nuxtPlugin(guide.snippet.code) : null;
     if (!text) return byHand(guide);
-    edits.push({ path: create, text, lines: text.trimEnd().split("\n") });
+    edits.push({ path: create, bytes: toBytes(text), lines: text.trimEnd().split("\n") });
   } else {
     guide = await guideOf(targets[0]!.place);
     // A store that Pengo's Shopify app connects gets the app's steps: nothing is pasted into its theme.
     if (guide.no_code || !guide.snippet) return byHand(guide);
     for (const target of targets) {
-      const source = read(project, target.path);
-      const text = addSnippet(source, target.place, (await guideOf(target.place)).snippet!.code);
-      if (text === null) {
-        if (o.files.length) throw usage(`There is no clear spot in ${target.path}. It needs a closing </body> tag.`);
+      const source = readBytes(project, target.path);
+      const bytes = addSnippet(source, target.place, toBytes((await guideOf(target.place)).snippet!.code));
+      if (bytes === null) {
+        if (o.files.length) throw usage(`There is no clear spot in ${target.path}. It needs a closing </body> tag, outside any PHP code.`);
         continue;
       }
-      edits.push({ path: target.path, text, lines: addedLines(source, text) });
+      edits.push({ path: target.path, bytes, lines: addedLines(source, bytes).map(fromBytes) });
     }
     if (!edits.length) return byHand(guide);
   }
@@ -166,7 +172,7 @@ export async function install(project: Project, site: Site, o: InstallOptions): 
   for (const e of edits) {
     const full = join(project.dir, e.path);
     mkdirSync(dirname(full), { recursive: true });
-    writeFileSync(full, e.text);
+    writeFileSync(full, e.bytes, "latin1");
   }
   say(edits.length === 1 ? `Added the chat to ${edits[0]!.path}.` : `Added the chat to ${edits.length} files:`);
   if (edits.length > 1) list(edits.map((e) => e.path));

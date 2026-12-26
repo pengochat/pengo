@@ -1,6 +1,6 @@
 {
   "name": "pengochat",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Set up Pengo, AI live chat for websites, from your terminal or your coding agent: install the chat, test the answers, see the report.",
   "license": "MIT",
   "type": "module",

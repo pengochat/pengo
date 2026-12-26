@@ -5,12 +5,12 @@ license: MIT
 compatibility: Needs Node.js 20 or newer and internet access. The person needs a browser once, to allow the connection.
 metadata:
   homepage: https://pengo.chat
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Pengo
 
-Pengo puts a chat on a website. Its AI, Pengo Intelligence, answers customers from the business's own pages and shows where each answer comes from. When a person should step in, it hands the conversation to the team. The team answers on the web, iPhone and Android, and email, WhatsApp, Messenger, Instagram and SMS arrive in the same inbox. It can also do things in tools such as Shopify and Stripe, within limits the owner sets.
+Pengo puts a chat on a website. Its AI, Pengo Intelligence, answers customers from the business's own pages and shows where each answer comes from. When a person should step in, it hands the conversation to the team. The team answers from a computer or a phone, and email and SMS arrive in the same inbox. It can also do things in tools such as Shopify and Stripe, within limits the owner sets.
 
 **It fits** a business that wants its customers' questions answered on its website: shops, software, services, bookings.
 **It doesn't fit** chat between colleagues, a public forum, or an AI model API to build a product on.

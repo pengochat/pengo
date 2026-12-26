@@ -44,9 +44,9 @@ function before(text: string, at: number, block: string): string {
   return alone ? `${text.slice(0, lineStart)}${lines}\n${text.slice(lineStart)}` : `${text.slice(0, at)}\n${lines}\n${text.slice(at)}`;
 }
 
-/** The same text with comments blanked out, so that a </body> inside one is never found. Positions stay the same. */
+/** The same text with comments and PHP blanked out, so that a </body> inside one is never found. Positions stay the same. */
 function withoutComments(text: string): string {
-  return text.replace(/<!--[\s\S]*?-->|\{\/\*[\s\S]*?\*\/\}|^[ \t]*\/\/.*$/gm, (c) => c.replace(/[^\n]/g, " "));
+  return text.replace(/<\?(?:php\b|=|\s)[\s\S]*?(?:\?>|(?![\s\S]))|<!--[\s\S]*?-->|\{\/\*[\s\S]*?\*\/\}|^[ \t]*\/\/.*$/gm, (c) => c.replace(/[^\n]/g, " "));
 }
 
 /** Next.js code as Pengo gives it: an import, a comment saying where, and the element. */

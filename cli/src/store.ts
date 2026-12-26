@@ -41,7 +41,6 @@ export interface Pending {
   link: string;
   port: number;
   scopes: string[];
-  expires_at: number;
   error?: string;
 }
 

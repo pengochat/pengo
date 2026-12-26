@@ -8,12 +8,14 @@ import { VERSION } from "./version.js";
 
 const TIMEOUT_MS = 90_000;
 const RENEW_BEFORE_MS = 60_000;
+/** Less than the lock lasts (withLock), so that two commands never renew at once. */
+const RENEW_TIMEOUT_MS = 30_000;
 
 export const apiKey = () => process.env.PENGO_API_KEY?.trim() || null;
 
-export async function request(url: string, init: RequestInit): Promise<Response> {
+export async function request(url: string, init: RequestInit, timeout = TIMEOUT_MS): Promise<Response> {
   try {
-    return await fetch(url, { ...init, redirect: "error", signal: AbortSignal.timeout(TIMEOUT_MS) });
+    return await fetch(url, { ...init, redirect: "error", signal: AbortSignal.timeout(timeout) });
   } catch (err) {
     const { host } = new URL(url);
     if ((err as Error).name === "TimeoutError") throw new CliError(`${host} took too long to answer. Try again in a minute.`);
@@ -54,7 +56,7 @@ async function accessToken(origin: string, spent?: string): Promise<string> {
     const account = readAccount(origin);
     if (!account) throw signedOut();
     if (usable(account)) return account.access_token;
-    const res = await request(`${origin}/api/oauth/token`, form({ grant_type: "refresh_token", refresh_token: account.refresh_token, client_id: account.client_id }));
+    const res = await request(`${origin}/api/oauth/token`, form({ grant_type: "refresh_token", refresh_token: account.refresh_token, client_id: account.client_id }), RENEW_TIMEOUT_MS);
     if (res.ok) {
       const renewed = accountFrom(account.client_id, (await res.json()) as TokenAnswer, account.scopes, account.signed_in_at);
       saveAccount(origin, renewed);

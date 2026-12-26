@@ -51,6 +51,10 @@ it("Nuxt gets a plugin, where that version keeps them", () => {
   expect(look({ "package.json": pkg("nuxt"), "app/app.vue": "x" }).create).toBe("app/plugins/pengo.client.ts");
 });
 
+it("never offers to make a Nuxt plugin that is already there", () => {
+  expect(look({ "package.json": pkg("nuxt"), "app.vue": "x", "plugins/pengo.client.ts": "// my own" })).toMatchObject({ platform: "vue", files: [], create: null });
+});
+
 it("sees Pengo's code and a content policy that is already there", () => {
   const p = readProject(site({ "index.html": `<body><script src="https://app.pengo.chat/embed.js" data-property-id="${ID}"></script></body>`, "vercel.json": '{"key":"Content-Security-Policy"}' }));
   expect(p.existing).toEqual([{ path: "index.html", ids: [ID] }]);

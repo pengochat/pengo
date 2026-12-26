@@ -9,7 +9,7 @@ Set up
   test "<question>" …      See what Pengo would answer a customer
 
 Run
-  report                   How the last days went (--days 30)
+  report                   Chats, ratings and reply times (--days 30)
   inbox                    Who is waiting for a person
   plan                     Your plan, and what each one costs
   plan start <plan>        Get the page where the owner starts a trial or a plan (--yearly)

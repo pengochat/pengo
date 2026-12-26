@@ -1,6 +1,6 @@
 # pengo
 
-Add [Pengo](https://pengo.chat), AI live chat for customer support, to your website from the terminal. Then test it, teach it and see how it does.
+Add [Pengo](https://pengo.chat), AI live chat for customer support, to your website from the terminal. Then test its answers, teach it more and read the report.
 
 ```bash
 npx pengochat setup --site https://your-website.com
@@ -16,7 +16,7 @@ Run it in your website's project. Your browser opens on Pengo: sign in or make a
 | `pengochat install` | Only put the chat in this project |
 | `pengochat check` | See whether the chat is live, and what is wrong if it isn't |
 | `pengochat test "<question>" …` | See what Pengo would answer a customer |
-| `pengochat report --days 7` | How the last days went |
+| `pengochat report --days 7` | Chats, ratings and reply times for the last 7 days |
 | `pengochat inbox` | Who is waiting for a person |
 | `pengochat plan` | Your plan, and what each one costs |
 | `pengochat plan start <plan>` | Get the page where you start a trial or a plan |

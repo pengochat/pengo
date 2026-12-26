@@ -18,6 +18,14 @@ describe("plain pages", () => {
     expect(out.indexOf("Pengo")).toBeLessThan(out.indexOf("</body>\n<!-- old"));
   });
 
+  it("never lands inside PHP code, only in the page around it", () => {
+    expect(addSnippet("<p>Hi</p>\n<?php\necho '</div></body></html>';\n", "html", HTML)).toBeNull();
+    expect(addSnippet('<?php if ($x) { echo "</body>"; } ?>\n</html>', "html", HTML)).toBeNull();
+    const out = addSnippet("<?php get_header(); ?>\n<?php wp_footer(); // </body> ?>\n</body>\n</html>\n", "html", HTML)!;
+    expect(out).toContain("<?php wp_footer(); // </body> ?>\n  <!-- Pengo -->");
+    expect(out).toContain("  </script>\n</body>\n</html>\n");
+  });
+
   it("works when everything is on one line", () => {
     expect(addSnippet("<body><p>Hi</p></body>", "html", TAG)).toBe(`<body><p>Hi</p>\n  ${TAG}\n</body>`);
   });
